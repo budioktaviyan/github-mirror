@@ -1,0 +1,37 @@
+stages:
+  - build
+  - test
+  - deploy
+
+build:
+  stage: build
+  script:
+    - echo "Initial build..."
+
+lint:
+  stage: build
+  script:
+    - echo "Initial lint check..."
+
+test:
+  stage: test
+  script:
+    - echo "Initial application test..."
+
+integration:
+  stage: test
+  script:
+    - echo "Initial integration test..."
+
+staging:
+  stage: deploy
+  script:
+    - echo "Initial staging deployment..."
+  environment: staging
+
+production:
+  stage: deploy
+  script:
+    - echo "Initial production deployment..."
+  environment: production
+  when: manual
